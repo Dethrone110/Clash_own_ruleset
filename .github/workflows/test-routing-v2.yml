@@ -1,0 +1,54 @@
+name: Validate isolated routing v2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/routing-v2]
+    paths:
+      - 'maintenance/**'
+      - '.github/workflows/test-routing-v2.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: routing-v2-test
+  cancel-in-progress: false
+
+jobs:
+  test-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: test/routing-v2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r maintenance/requirements.txt
+      - name: Build isolated test release
+        run: python maintenance/routing_v2.py --output build-test --cache .routing-work/upstreams
+      - name: Run routing and v2 regression tests
+        run: python -m unittest discover -s maintenance -v
+      - name: Download Mihomo core and geo databases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          MIHOMO_TAG="$(gh api repos/MetaCubeX/mihomo/releases/latest --jq .tag_name)"
+          gh release download "$MIHOMO_TAG" --repo MetaCubeX/mihomo --pattern "mihomo-linux-amd64-${MIHOMO_TAG}.gz" --dir runner-core
+          python -c 'import gzip,pathlib; files=list(pathlib.Path("runner-core").glob("*.gz")); assert len(files)==1; pathlib.Path("runner-core/mihomo").write_bytes(gzip.decompress(files[0].read_bytes()))'
+          chmod +x runner-core/mihomo
+          gh release download latest --repo MetaCubeX/meta-rules-dat --pattern geosite.dat --pattern geoip.metadb --dir runner-core
+          mv runner-core/geosite.dat runner-core/GeoSite.dat
+      - name: Exercise full Mihomo core against test release
+        run: python maintenance/check_v2_core.py --core "$PWD/runner-core/mihomo" --output build-test --geo-dir runner-core
+      - name: Publish dedicated test branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python maintenance/publish_test_release.py --output build-test --branch test/routing-v2-dist
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: routing-v2-test-release
+          path: build-test/
