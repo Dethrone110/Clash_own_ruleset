@@ -1,0 +1,139 @@
+{
+  "release": "routing-v2-test",
+  "source_branch": "test/routing-v2",
+  "source_commit": "0bfce753bbf66cc6343e32fcc137eb5845dad599",
+  "public_root": "https://raw.githubusercontent.com/Dethrone110/Clash_own_ruleset/test/routing-v2-dist/rules/",
+  "checked_at": "2026-12-16T13:32:45.676499+00:00",
+  "profiles": {
+    "converter/ACL4SSR_Online_Mini_MultiMode.ini": {
+      "sha256": "6058a1d8460ac1ce7d607ac0336c6ec9f322397f443e6930e73d5539f2c8939f",
+      "bytes": 14047
+    },
+    "mihomo/openclash.yaml": {
+      "sha256": "cdb5786e627e1e57452bdd41501fc733d948b74e00cbfd413dd40387b3bda34d",
+      "bytes": 21720
+    },
+    "mihomo/verge-linux.yaml": {
+      "sha256": "2866649235c6f1ea16ecb10e6d9bffbb025758fe310a37af80d228d6fe9d444e",
+      "bytes": 21344
+    },
+    "mihomo/verge-mac.yaml": {
+      "sha256": "4759cece433f689d3337eeea565f2d1c2245ac1f214613a42afb323773adfebe",
+      "bytes": 21306
+    },
+    "stash/stash-rules.stoverride": {
+      "sha256": "ad9e866d7a0ec4d86977ed028faebf1d7ea574dec0bb98597bb6f5e2572df445",
+      "bytes": 19634
+    }
+  },
+  "rules": {
+    "sources": {
+      "Crypto": {
+        "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Crypto/Crypto.list",
+        "sha256": "2190a7558505a41e2eb41a6d21d78c41b48e14e4fba1970eb41865086deeb8d8",
+        "domain_rules": 197,
+        "accepted": 196,
+        "upstream_updated": "UPDATED: 2025-06-06 09:20:01"
+      },
+      "Web3": {
+        "url": "https://raw.githubusercontent.com/szkane/ClashRuleSet/main/Clash/Web3.list",
+        "sha256": "05b3fb4039a32e97a41c4ca7e954ba33bf49b6b61039875735e6e5bed90703ea",
+        "domain_rules": 281,
+        "accepted": 276,
+        "upstream_updated": null
+      },
+      "OpenAI": {
+        "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list",
+        "sha256": "6f4047cdbf6953cf5d9b38c4ccd6da7bc6f1acb91b7a87134f25d5b8f5d2408b",
+        "domain_rules": 31,
+        "accepted": 16,
+        "upstream_updated": "UPDATED: 2025-06-06 09:20:00"
+      },
+      "Gemini": {
+        "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.list",
+        "sha256": "db8f69154426dca76792ab80b3ad6b0e2d078ebe0e52e76faec1724245a4ec49",
+        "domain_rules": 10,
+        "accepted": 10,
+        "upstream_updated": "UPDATED: 2025-06-06 09:20:02"
+      },
+      "Google": {
+        "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Google.list",
+        "sha256": "16b21eebc7a8ab3c08dcdb0f601b5c0b7b4182f46643a6180dfb9bb6fb83bd61",
+        "domain_rules": 21,
+        "accepted": 21,
+        "upstream_updated": null
+      },
+      "GoogleDomains": {
+        "url": "https://www.google.com/supported_domains",
+        "sha256": "ba827017007f54b698de62a5e3bb290327c12ddc0f9c88503511725c0baf3c49",
+        "domain_rules": 187,
+        "accepted": 187,
+        "upstream_updated": null
+      },
+      "YouTube": {
+        "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list",
+        "sha256": "698d3112095ac6301b1f8c531da539498a2466d0f5d53f7ab8ded55ef14295bf",
+        "domain_rules": 13,
+        "accepted": 12,
+        "upstream_updated": null
+      },
+      "Twitter": {
+        "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Twitter.list",
+        "sha256": "ff968d35bc3edf6c9470cd524d4042488de468bee79ebc6b35491e5029415d27",
+        "domain_rules": 11,
+        "accepted": 11,
+        "upstream_updated": null
+      }
+    },
+    "outputs": {
+      "x": {
+        "rules": 17,
+        "sha256": "752d4878392adee590a49fc174a06d2cecd30ac20384b96140b13ebf444b84fc"
+      },
+      "us": {
+        "rules": 262,
+        "sha256": "bb43cc58e5765a939a4d78896720cb979a881819bd1fd66c8b94847af33ee0b8"
+      },
+      "ganggang": {
+        "rules": 96,
+        "sha256": "415bae148a8ca4c356c426b6dc290cb00f1f64ed1024b010194bd78ef8d66727"
+      },
+      "ai": {
+        "rules": 124,
+        "sha256": "203b69db9ec7197f7d9b9cde649fedaac5c254f4b303cf55dff2aa7766bbd6af"
+      },
+      "china_ai": {
+        "rules": 48,
+        "sha256": "a155d1d394cee37dfaa4f062d913392d05bd691cca9ef2c5942ba8ea7eb56f00"
+      },
+      "signal": {
+        "rules": 8,
+        "sha256": "ca58efaf93d0c6fdffbc6c3c8d70a047544779eb8c534b456bbbb4437546e69b"
+      },
+      "public_auth": {
+        "rules": 17,
+        "sha256": "cb173f5ec17a31330104087691bbf95fe7480bebe62279c7629c620acf9a6509"
+      },
+      "pipi_account": {
+        "rules": 56,
+        "sha256": "8122a0315570d690e7289450f7ee1d621109b5aaed4366c27339584ebd0bc725"
+      },
+      "mobile_push": {
+        "rules": 33,
+        "sha256": "c7ac61b1880c050bec575b8ed30fa320da126ecc7fbe9044e39a87f79a34be8b"
+      },
+      "pipi": {
+        "rules": 565,
+        "sha256": "41bb258964bee125982746c96f366932dc3dab1b7749476e5f141e1ca8549bdd"
+      },
+      "whatsapp": {
+        "rules": 4,
+        "sha256": "8cb89539349698063eb5f3322c9ead8d3802a76bfe548f673d6f665f31c38afb"
+      },
+      "own_direct": {
+        "rules": 3,
+        "sha256": "f58e5b46a0c61ae622bb2f544acce33f190f48a616028a40a01a94dc9fff7575"
+      }
+    }
+  }
+}

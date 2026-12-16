@@ -1,0 +1,5 @@
+# Generated whatsapp rules for isolated routing-v2 testing. Edit maintenance/manual/whatsapp.list on test/routing-v2.
+DOMAIN-SUFFIX,wa.me
+DOMAIN-SUFFIX,whatsapp.com
+DOMAIN-SUFFIX,whatsapp.net
+DOMAIN-SUFFIX,whatsappbrand.com
